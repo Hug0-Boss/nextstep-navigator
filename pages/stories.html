@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+    <main class="container">
+        <h2>Success Stories</h2>
+
+        <input type="text" id="storySearch" placeholder="Search by name..." class="search-bar">
+
+        <div class="filter-buttons">
+            <button data-domain="All">All</button>
+            <button data-domain="Engineering">Engineering</button>
+            <button data-domain="Medicine">Medicine</button>
+            <button data-domain="Arts">Arts</button>
+        </div>
+
+        <div id="stories-grid" class="grid"></div>
+    </main>
+
+    <script src="../assets/js/contentRenderer.js"></script>
+    <script>
+        renderContent(
+            '../assets/data/stories.json',
+            '#stories-grid',
+            '.filter-buttons button',
+            'domain',
+            item => `
+          <div class="card">
+            <img src="../${item.photo}" alt="${item.name}">
+            <h3>${item.name}</h3>
+            <p>${item.story}</p>
+          </div>`,
+            '#storySearch'
+        );
+    </script>
+
+
+</body>
+
+</html>

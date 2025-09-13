@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Recommendation Quiz</title>
+    <link rel="stylesheet" href="/assets/css/quiz.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="card">
+            <h1>Career Recommendation Quiz</h1>
+            <p class="muted">Answer the questions based on your interests and see which careers match you best.</p>
+            <div class="controls">
+                <label for="interest">Select Interest Area:</label>
+                <select id="interest" aria-label="select interest"></select>
+                <button id="loadQuiz">Load Quiz</button>
+            </div>
+        </header>
+
+        <section class="card">
+            <strong>Quiz Area</strong>
+            <div id="quiz">
+                <p style="color:var(--muted);margin-top:8px">
+                    Choose an interest, then answer the questions below.
+                </p>
+                <div id="questions" class="questions" aria-live="polite"></div>
+
+                <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+                    <button id="submit">Submit Answers</button>
+                    <button id="reset" class="danger">Reset</button>
+                </div>
+
+                <div id="recommendations"></div>
+            </div>
+        </section>
+
+        <footer class="card">
+            <p>No data leaves your browser. Extend easily by editing the JSON dataset inside <code>script.js</code>.</p>
+        </footer>
+    </div>
+
+    <script src="/assets/js/quiz.js"></script>
+</body>
+
+</html>

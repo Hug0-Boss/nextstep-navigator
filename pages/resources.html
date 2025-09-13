@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimedia Guidance</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+    <main class="container">
+        <h2>Multimedia Guidance</h2>
+
+        <input type="text" id="mediaSearch" placeholder="Search by title..." class="search-bar">
+
+        <div class="filter-buttons">
+            <button data-category="All">All</button>
+            <button data-category="Motivation">Motivation</button>
+            <button data-category="Job Roles">Job Roles</button>
+            <button data-category="Internships">Internships</button>
+        </div>
+
+        <div id="media-grid" class="grid"></div>
+    </main>
+
+    <script src="../assets/js/contentRenderer.js"></script>
+    <script>
+        renderContent(
+            '../assets/data/multimedia.json',
+            '#media-grid',
+            '.filter-buttons button',
+            'category',
+            item => `
+      <div class="card">
+        <img src="../${item.thumbnail}" alt="${item.title}">
+        <h3>${item.title}</h3>
+        ${item.type === 'video'
+                    ? `<iframe src="${item.url}" frameborder="0" allowfullscreen></iframe>`
+                    : `<a href="${item.url}" target="_blank" class="btn">Listen Podcast</a>`
+                }
+      </div>`,
+            '#mediaSearch'
+        );
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Bank</title>
+    <link rel="stylesheet" href="/assets/css/career-bank.css">
+</head>
+
+<body>
+
+    <h1>Career Bank</h1>
+
+    <!-- Filters -->
+    <div class="filters">
+        <label for="industry">Choose Industry:</label>
+        <select id="industry" onchange="filterCareers()">
+            <option value="All">All Industries</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Technology">Technology</option>
+            <option value="Finance">Finance</option>
+            <option value="Education">Education</option>
+            <option value="Arts & Design">Arts & Design</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Law">Law</option>
+            <option value="Hospitality">Hospitality</option>
+            <option value="Construction">Construction</option>
+            <option value="Transportation">Transportation</option>
+        </select>
+
+        <label for="sort">Sort By:</label>
+        <select id="sort" onchange="sortCareers()">
+            <option value="none">Default</option>
+            <option value="title">Title (A-Z)</option>
+            <option value="salaryLow">Salary (Low → High)</option>
+            <option value="salaryHigh">Salary (High → Low)</option>
+        </select>
+
+        <input type="text" id="search" placeholder="Search careers..." onkeyup="searchCareers()">
+    </div>
+
+    <!-- Career cards -->
+    <div class="career-list" id="careerList">
+
+        <!-- Healthcare -->
+        <div class="career-card" data-industry="Healthcare" data-salary="85000"
+            data-link="https://www.pexels.com/search/nurse/">
+            <img src="https://images.pexels.com/photos/6129684/pexels-photo-6129684.jpeg" alt="Registered Nurse">
+            <h3>Registered Nurse</h3>
+            <p>Provides medical care and emotional support.</p>
+            <p class="skills">Skills: Patient Care, Empathy, Communication</p>
+            <p class="salary">Salary: $85,000 – $95,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Healthcare" data-salary="160000"
+            data-link="https://www.pexels.com/search/doctor/">
+            <img src="https://images.pexels.com/photos/8460097/pexels-photo-8460097.jpeg" alt="Physician">
+            <h3>Physician</h3>
+            <p>Diagnoses and treats illnesses.</p>
+            <p class="skills">Skills: Medical Knowledge, Decision-Making, Compassion</p>
+            <p class="salary">Salary: $150,000 – $200,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Healthcare" data-salary="120000"
+            data-link="https://www.pexels.com/search/pharmacist/">
+            <img src="https://images.pexels.com/photos/4210610/pexels-photo-4210610.jpeg" alt="Pharmacist">
+            <h3>Pharmacist</h3>
+            <p>Dispenses medications and advises patients.</p>
+            <p class="skills">Skills: Pharmacology, Accuracy, Counseling</p>
+            <p class="salary">Salary: $110,000 – $140,000 /year</p>
+        </div>
+
+        <!-- Technology -->
+        <div class="career-card" data-industry="Technology" data-salary="100000"
+            data-link="https://www.pexels.com/search/software%20developer/">
+            <img src="https://images.pexels.com/photos/4974914/pexels-photo-4974914.jpeg" alt="Software Engineer">
+            <h3>Software Engineer</h3>
+            <p>Builds and maintains software systems.</p>
+            <p class="skills">Skills: Programming, Debugging, Collaboration</p>
+            <p class="salary">Salary: $70,000 – $120,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Technology" data-salary="120000"
+            data-link="https://www.pexels.com/search/data%20scientist/">
+            <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg" alt="Data Scientist">
+            <h3>Data Scientist</h3>
+            <p>Analyzes data to inform decisions.</p>
+            <p class="skills">Skills: Statistics, Machine Learning, Python</p>
+            <p class="salary">Salary: $100,000 – $150,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Technology" data-salary="95000"
+            data-link="https://www.pexels.com/search/cybersecurity/">
+            <img src="https://images.pexels.com/photos/5380642/pexels-photo-5380642.jpeg" alt="Cybersecurity Analyst">
+            <h3>Cybersecurity Analyst</h3>
+            <p>Protects systems from cyber threats.</p>
+            <p class="skills">Skills: Network Security, Risk Assessment, Monitoring</p>
+            <p class="salary">Salary: $90,000 – $130,000 /year</p>
+        </div>
+
+        <!-- Finance -->
+        <div class="career-card" data-industry="Finance" data-salary="90000"
+            data-link="https://www.pexels.com/search/finance/">
+            <img src="https://images.pexels.com/photos/4968631/pexels-photo-4968631.jpeg" alt="Financial Analyst">
+            <h3>Financial Analyst</h3>
+            <p>Evaluates financial data and trends.</p>
+            <p class="skills">Skills: Excel, Forecasting, Communication</p>
+            <p class="salary">Salary: $75,000 – $100,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Finance" data-salary="70000"
+            data-link="https://www.pexels.com/search/accountant/">
+            <img src="https://images.pexels.com/photos/6964129/pexels-photo-6964129.jpeg" alt="Accountant">
+            <h3>Accountant</h3>
+            <p>Manages financial records and compliance.</p>
+            <p class="skills">Skills: Accounting, Tax Law, Organization</p>
+            <p class="salary">Salary: $60,000 – $85,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Finance" data-salary="140000"
+            data-link="https://www.pexels.com/search/investment%20banking/">
+            <img src="/assets/images/invest.png" alt="Investment Banker">
+            <h3>Investment Banker</h3>
+            <p>Advises on financial transactions and capital raising.</p>
+            <p class="skills">Skills: Finance, Negotiation, Strategy</p>
+            <p class="salary">Salary: $120,000 – $180,000 /year</p>
+        </div>
+
+        <!-- Education -->
+        <div class="career-card" data-industry="Education" data-salary="100000"
+            data-link="https://www.pexels.com/search/professor/">
+            <img src="https://images.pexels.com/photos/4065876/pexels-photo-4065876.jpeg" alt="Professor">
+            <h3>Professor</h3>
+            <p>Teaches and researches at the university level.</p>
+            <p class="skills">Skills: Subject Expertise, Research, Public Speaking</p>
+            <p class="salary">Salary: $90,000 – $130,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Education" data-salary="75000"
+            data-link="https://www.pexels.com/search/teacher/">
+            <img src="https://images.pexels.com/photos/4090006/pexels-photo-4090006.jpeg" alt="Teacher">
+            <h3>Teacher</h3>
+            <p>Guides students through structured learning.</p>
+            <p class="skills">Skills: Communication, Subject Knowledge, Empathy</p>
+            <p class="salary">Salary: $55,000 – $85,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Education" data-salary="65000"
+            data-link="https://www.pexels.com/search/counselor/">
+            <img src="https://images.pexels.com/photos/7176309/pexels-photo-7176309.jpeg" alt="School Counselor">
+            <h3>School Counselor</h3>
+            <p>Supports students’ academic and emotional development.</p>
+            <p class="skills">Skills: Empathy, Guidance, Listening</p>
+            <p class="salary">Salary: $55,000 – $75,000 /year</p>
+        </div>
+
+        <!-- Arts & Design -->
+        <div class="career-card" data-industry="Arts & Design" data-salary="85000"
+            data-link="https://www.pexels.com/search/ux%20designer/">
+            <img src="https://images.pexels.com/photos/4348401/pexels-photo-4348401.jpeg" alt="UX Designer">
+            <h3>UX/UI Designer</h3>
+            <p>Designs user-friendly digital interfaces.</p>
+            <p class="skills">Skills: Wireframing, Prototyping, User Research</p>
+            <p class="salary">Salary: $75,000 – $100,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Arts & Design" data-salary="80000"
+            data-link="https://www.pexels.com/search/animator/">
+            <img src="https://images.pexels.com/photos/6334092/pexels-photo-6334092.jpeg" alt="Animator">
+            <h3>Animator</h3>
+            <p>Produces motion graphics and animations.</p>
+            <p class="skills">Skills: Storyboarding, 3D Software, Timing</p>
+            <p class="salary">Salary: $70,000 – $95,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Arts & Design" data-salary="70000"
+            data-link="https://www.pexels.com/search/interior%20designer/">
+            <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg" alt="Interior Designer">
+            <h3>Interior Designer</h3>
+            <p>Plans and decorates indoor spaces.</p>
+            <p class="skills">Skills: Spatial Awareness, Aesthetics, Client Communication</p>
+            <p class="salary">Salary: $60,000 – $85,000 /year</p>
+        </div>
+
+        <!-- Engineering -->
+        <div class="career-card" data-industry="Engineering" data-salary="100000"
+            data-link="https://www.pexels.com/search/engineer/">
+            <img src="https://images.pexels.com/photos/3862631/pexels-photo-3862631.jpeg" alt="Mechanical Engineer">
+            <h3>Mechanical Engineer</h3>
+            <p>Develops mechanical systems and devices.</p>
+            <p class="skills">Skills: Design, Thermodynamics, Problem-Solving</p>
+            <p class="salary">Salary: $85,000 – $115,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Engineering" data-salary="110000"
+            data-link="https://www.pexels.com/search/electrical%20engineer/">
+            <img src="https://images.pexels.com/photos/4254161/pexels-photo-4254161.jpeg" alt="Electrical Engineer">
+            <h3>Electrical Engineer</h3>
+            <p>Works on electrical systems and circuits.</p>
+            <p class="skills">Skills: Circuit Design, Safety, Analysis</p>
+            <p class="salary">Salary: $90,000 – $120,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Engineering" data-salary="95000"
+            data-link="https://www.pexels.com/search/environmental%20engineer/">
+            <img src="https://images.pexels.com/photos/161931/environment-protection-plant-environmental-protection-161931.jpeg"
+                alt="Environmental Engineer">
+            <h3>Environmental Engineer</h3>
+            <p>Solves environmental challenges with engineering.</p>
+            <p class="skills">Skills: Sustainability, Chemistry, Regulation</p>
+            <p class="salary">Salary: $85,000 – $115,000 /year</p>
+        </div>
+
+        <!-- Law -->
+        <div class="career-card" data-industry="Law" data-salary="60000"
+            data-link="https://www.pexels.com/search/paralegal/">
+            <img src="https://images.pexels.com/photos/4427616/pexels-photo-4427616.jpeg" alt="Paralegal">
+            <h3>Paralegal</h3>
+            <p>Assists lawyers with research and documentation.</p>
+            <p class="skills">Skills: Organization, Writing, Legal Knowledge</p>
+            <p class="salary">Salary: $50,000 – $70,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Law" data-salary="95000"
+            data-link="https://www.pexels.com/search/compliance%20officer/">
+            <img src="https://images.pexels.com/photos/4427624/pexels-photo-4427624.jpeg" alt="Compliance Officer">
+            <h3>Compliance Officer</h3>
+            <p>Ensures organizations follow laws and regulations.</p>
+            <p class="skills">Skills: Ethics, Policy, Risk Management</p>
+            <p class="salary">Salary: $85,000 – $120,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Law" data-salary="75000"
+            data-link="https://www.pexels.com/search/mediator/">
+            <img src="https://images.pexels.com/photos/4427620/pexels-photo-4427620.jpeg" alt="Mediator">
+            <h3>Mediator</h3>
+            <p>Facilitates conflict resolution outside of court.</p>
+            <p class="skills">Skills: Neutrality, Listening, Communication</p>
+            <p class="salary">Salary: $60,000 – $90,000 /year</p>
+        </div>
+
+        <!-- Hospitality -->
+        <div class="career-card" data-industry="Hospitality" data-salary="60000"
+            data-link="https://www.pexels.com/search/event%20planner/">
+            <img src="https://images.pexels.com/photos/4262414/pexels-photo-4262414.jpeg" alt="Event Planner">
+            <h3>Event Planner</h3>
+            <p>Organizes and coordinates events.</p>
+            <p class="skills">Skills: Organization, Budgeting, Communication</p>
+            <p class="salary">Salary: $50,000 – $75,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Hospitality" data-salary="50000"
+            data-link="https://www.pexels.com/search/travel%20agent/">
+            <img src="https://images.pexels.com/photos/38238/pexels-photo-38238.jpeg" alt="Travel Agent">
+            <h3>Travel Agent</h3>
+            <p>Plans and books travel experiences.</p>
+            <p class="skills">Skills: Customer Service, Geography, Sales</p>
+            <p class="salary">Salary: $40,000 – $60,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Hospitality" data-salary="65000"
+            data-link="https://www.pexels.com/search/restaurant%20manager/">
+            <img src="https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg" alt="Restaurant Manager">
+            <h3>Restaurant Manager</h3>
+            <p>Oversees daily operations of a restaurant.</p>
+            <p class="skills">Skills: Leadership, Scheduling, Customer Service</p>
+            <p class="salary">Salary: $50,000 – $75,000 /year</p>
+        </div>
+
+        <!-- Construction -->
+        <div class="career-card" data-industry="Construction" data-salary="60000"
+            data-link="https://www.pexels.com/search/plumber/">
+            <img src="https://images.pexels.com/photos/885350/pexels-photo-885350.jpeg" alt="Plumber">
+            <h3>Plumber</h3>
+            <p>Installs and repairs water systems.</p>
+            <p class="skills">Skills: Pipe Systems, Safety, Problem-Solving</p>
+            <p class="salary">Salary: $50,000 – $70,000 /year</p>
+        </div>
+        <div class="career-card" data-industry="Construction" data-salary="75000"
+            data-link="https://www.pexels.com/search/civil%20engineer/">
+            <img src="https://images.pexels.com/photos/3862372/pexels-photo-3862372.jpeg" alt="Civil Engineer">
+            <h3>Civil Engineer</h3>
+            <p>Designs and supervises infrastructure projects.</p>
+            <p class="skills">Skills: Structural Analysis, CAD, Project Management</p>
+            <p class="salary">
+                <script src="/assets/js/career-bank.js"></script>
+</body>
+
+</html>

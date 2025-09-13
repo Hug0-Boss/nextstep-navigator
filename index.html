@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NextStep Career Navigator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="Logo1.png" type="image/svg+xml">
+
+    <style>
+        :root {
+            --navy: #09263f;
+            --teal-1: #0e8d86;
+            --teal-2: #39b0a9;
+            --teal-bright: #5fe4da;
+            --muted-gray: #a9b3bd;
+            --page-bg: #f5f6f7;
+            --card-bg: #ffffff;
+            --soft-shadow: 0 20px 40px rgba(8, 24, 48, 0.12);
+            --inner-shadow: 0 8px 20px rgba(8, 24, 48, 0.07);
+            --radius-lg: 28px;
+            --radius-pill: 999px;
+            font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            background: var(--page-bg);
+            color: var(--navy);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: 24px;
+        }
+
+        .stage {
+            max-width: 1200px;
+            margin: 18px auto;
+            min-height: calc(100vh - 36px);
+            display: grid;
+            grid-template-columns: 1fr 520px;
+            gap: 48px;
+            align-items: center;
+            background: transparent;
+            position: relative;
+        }
+
+        .hero {
+            padding: 20px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 26px;
+        }
+
+        .logo {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #083049;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-row {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .brand-title {
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            color: var(--navy);
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6.6vw, 64px);
+            line-height: 0.95;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .hero p.lead {
+            font-size: 20px;
+            color: #344752;
+            margin-top: 6px;
+        }
+
+        .bottom-cta {
+            width: fit-content;
+            background: var(--navy);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-top: 36px;
+            box-shadow: 0 8px 18px rgba(9, 38, 63, 0.12);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 34px;
+            box-shadow: var(--soft-shadow), 0 6px 18px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: -28px;
+            height: 40px;
+            filter: blur(24px);
+            background: rgba(9, 38, 63, 0.12);
+            border-radius: 16px;
+            z-index: -1;
+        }
+
+        .pill-input {
+            width: 100%;
+            height: 52px;
+            border-radius: 26px;
+            border: none;
+            background: var(--muted-gray);
+            padding: 12px 20px;
+            margin-bottom: 18px;
+            font-size: 16px;
+            color: #0b2336;
+            outline: none;
+            box-shadow:
+                0 18px 28px rgba(9, 38, 63, 0.08),
+                inset 0 -6px 10px rgba(255, 255, 255, 0.15);
+        }
+
+        .pill-input::placeholder {
+            color: rgba(10, 20, 30, 0.35);
+        }
+
+        .pill-input:focus {
+            transform: translateY(-2px);
+            box-shadow:
+                0 22px 36px rgba(9, 38, 63, 0.12),
+                inset 0 -6px 10px rgba(255, 255, 255, 0.18);
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .label {
+            margin-top: 8px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .options-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 8px 18px rgba(6, 30, 40, 0.06);
+            background: linear-gradient(180deg, var(--teal-2), var(--teal-1));
+            color: #012a2b;
+        }
+
+        .option:hover {
+            box-shadow: 0 10px 22px rgba(6, 30, 40, 0.12);
+            transform: translateY(-2px);
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .option:active {
+            background: var(--teal-bright);
+            color: var(--navy);
+            transform: translateY(-3px);
+            ;
+            ;
+        }
+
+        .option[aria-pressed="true"] {
+            background: var(--teal-bright);
+            color: var(--navy);
+            outline: 3px solid var(--teal-bright);
+            box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .option[aria-pressed="true"]:hover {
+            background: #7ff7ee;
+            transform: translateY(-4px);
+        }
+
+        .go-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .go-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--inner-shadow);
+            font-size: 18px;
+        }
+
+        .go-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            opacity: 0.6;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .go-btn:not(:disabled) {
+            background: var(--teal-1);
+            transition: background 0.25s, transform 0.25s;
+        }
+
+        .go-btn:not(:disabled):hover {
+            background: var(--teal-bright);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(6, 30, 40, 0.2);
+        }
+
+        @media (max-width: 980px) {
+            .stage {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                padding: 18px;
+            }
+
+            .card {
+                margin: 0 auto;
+                width: min(760px, 100%);
+            }
+
+            .hero {
+                text-align: center;
+            }
+
+            .logo-row {
+                justify-content: center;
+            }
+
+            .brand-title {
+                display: none;
+            }
+
+            .bottom-cta {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .options-row {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width:520px) {
+            .pill-input {
+                height: 46px;
+                font-size: 15px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stage">
+
+        <div class="hero">
+            <div class="logo-row">
+                <img src="Logo.svg" alt="NextStep Navigator Logo" class="logo">
+
+                <div class="brand-title">NEXTSTEP<br />NAVIGATOR</div>
+            </div>
+
+            <h1>Welcome to<br />NextStep Navigator</h1>
+            <p class="lead">Your Guide to the Future</p>
+
+            <div class="bottom-cta">Please fill in your career</div>
+        </div>
+
+        <div class="card" role="region" aria-label="Get started">
+            <input class="pill-input" type="text" placeholder="Enter your full name" aria-label="Full name" />
+            <input class="pill-input" type="email" placeholder="Enter your email" aria-label="Email address" />
+            <input class="pill-input" type="tel" placeholder="Enter your contact" aria-label="Career interest" />
+
+            <label class="label">I am a:</label>
+
+            <div class="options-row" role="tablist" aria-label="Choose role">
+                <button class="option" role="tab" aria-pressed="false" data-role="graduates">Graduates<br><span
+                        style="font-weight:600;font-size:12px;">(Grade 1-12)</span></button>
+                <button class="option" role="tab" aria-pressed="false" data-role="student">Student<br><span
+                        style="font-weight:600;font-size:12px;">(UG / PG)</span></button>
+                <button class="option" role="tab" aria-pressed="false" data-role="working">Working<br><span
+                        style="font-weight:600;font-size:12px;">Professionals</span></button>
+            </div>
+
+            <div class="go-wrap">
+                <button class="go-btn" id="goBtn" disabled>Go</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const goBtn = document.getElementById("goBtn");
+
+        document.querySelectorAll('.option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.option').forEach(b => {
+                    b.setAttribute('aria-pressed', 'false');
+                    b.classList.remove("active");
+                });
+
+                btn.setAttribute('aria-pressed', 'true');
+                btn.classList.add("active");
+
+                goBtn.disabled = false;
+            });
+        });
+
+        goBtn.addEventListener('click', function() {
+            window.location.href = 'pages/decision.html';
+        });
+
+        document.querySelectorAll('.pill-input, .option, .go-btn').forEach(el => {
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') el.click();
+            });
+        });
+    </script>
+</body>
+
+</html>

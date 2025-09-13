@@ -1,0 +1,42 @@
+[
+    {
+        "title": "Life as a Software Engineer",
+        "category": "Job Roles",
+        "type": "video",
+        "url": "https://www.youtube.com/embed/iIxZrYzJJ7I?si=G4NEgBOu361ZWRXb",
+        "thumbnail": "assets/images/software-engineer.png",
+        "transcript": "John shares his daily routine and skills needed as a software engineer."
+    },
+    {
+        "title": "Finding Motivation in Your Career",
+        "category": "Motivation",
+        "type": "podcast",
+        "url": "https://open.spotify.com/embed/episode/0X5wAKcrCz942YkrtkWSHE?utm_source=generator",
+        "thumbnail": "assets/images/motivation.png",
+        "transcript": "Tips on staying motivated through challenges and setbacks."
+    },
+    {
+        "title": "Exploring Internship Opportunities",
+        "category": "Internships",
+        "type": "video",
+        "url": "https://www.youtube.com/embed/hwfu9a2E1UI?si=rIQxvcyJDgb0Jo9z",
+        "thumbnail": "assets/images/internships.png",
+        "transcript": "How to find and maximize internship opportunities as a student."
+    },
+    {
+        "title": "Creative Careers in the Arts",
+        "category": "Job Roles",
+        "type": "video",
+        "url": "https://www.youtube.com/embed/waIErI3nsjY?si=t3MlAQ-RQgE3kxtZ",
+        "thumbnail": "assets/images/arts.png",
+        "transcript": "An overview of possible careers in fine and performing arts."
+    },
+    {
+        "title": "Balancing Work and Study",
+        "category": "Motivation",
+        "type": "podcast",
+        "url": "https://open.spotify.com/embed/episode/3ko4scUtwzCvxqbbCCXVEZ?utm_source=generator",
+        "thumbnail": "assets/images/balance.png",
+        "transcript": "Real talk about managing academics while gaining work experience."
+    }
+]

@@ -1,0 +1,50 @@
+[
+    {
+        "name": "Adaeze Obi",
+        "domain": "Engineering",
+        "photo": "assets/images/adaeze.png",
+        "story": "Adaeze began as a mechanical engineering student and is now a team lead at a top design firm."
+    },
+    {
+        "name": "Chinedu Okafor",
+        "domain": "Medicine",
+        "photo": "assets/images/chinedu.png",
+        "story": "Chinedu pursued public health and is now coordinating international NGO health projects."
+    },
+    {
+        "name": "Folasade Akinyemi",
+        "domain": "Arts",
+        "photo": "assets/images/folasade.png",
+        "story": "Folasade followed her passion for art and became a recognized digital illustrator."
+    },
+    {
+        "name": "Ibrahim Musa",
+        "domain": "Engineering",
+        "photo": "assets/images/ibrahim.png",
+        "story": "Ibrahim switched from civil engineering to tech and now builds AI tools for construction firms."
+    },
+    {
+        "name": "Chantelle Mintiskova",
+        "photo": "../assets/images/chantelle.png",
+        "domain": "Medicine",
+        "story": "Chantelle graduated as a pharmacist and now mentors students while leading a hospital pharmaceutical unit."
+    },
+    {
+        "name": "Marcus Bakart",
+        "photo": "../assets/images/marcus.png",
+        "domain": "Medicine",
+        "story": "Marcus switched from nursing to medical research and now works as a clinical scientist developing vaccines."
+    },
+    {
+        "name": "Ngozi Nwosu",
+        "domain": "Medicine",
+        "photo": "assets/images/ngozi.png",
+        "story": "Ngozi completed medical school and is now pioneering telemedicine in rural areas."
+    },
+    {
+        "name": "Luiz Munduela",
+        "photo": "../assets/images/luiz.png",
+        "domain": "Arts",
+        "story": "Luiz left a corporate job to pursue design and has since built a thriving fashion brand loved by local celebrities."
+    }
+]

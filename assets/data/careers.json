@@ -1,0 +1,14 @@
+[
+    {
+        "title": "Software Engineer",
+        "description": "Builds and maintains software systems",
+        "skills": [
+            "JavaScript",
+            "Problem-solving"
+        ],
+        "education": "Bachelor's in Computer Science",
+        "salary": "$60,000 - $120,000",
+        "category": "Technology",
+        "image": "assets/images/software.jpg"
+    }
+]
